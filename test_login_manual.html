@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login Manual</title>
+</head>
+<body>
+    <h2>Prueba de Login - Sin JavaScript</h2>
+    <form method="POST" action="api/login.php">
+        <input type="text" name="usuario" placeholder="Usuario" value="admin"><br>
+        <input type="password" name="password" placeholder="Contraseña" value="admin123"><br>
+        <button type="submit">Enviar</button>
+    </form>
+    
+    <hr>
+    
+    <h2>Prueba con Fetch</h2>
+    <button onclick="testLogin()">Probar Fetch</button>
+    <pre id="resultado"></pre>
+    
+    <script>
+    async function testLogin() {
+        const formData = new URLSearchParams();
+        formData.append('usuario', 'admin');
+        formData.append('password', 'admin123');
+        
+        try {
+            const res = await fetch('api/login.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: formData
+            });
+            const data = await res.json();
+            document.getElementById('resultado').textContent = JSON.stringify(data, null, 2);
+        } catch(e) {
+            document.getElementById('resultado').textContent = 'Error: ' + e.message;
+        }
+    }
+    </script>
+</body>
+</html>

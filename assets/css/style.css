@@ -1,0 +1,15 @@
+:root{
+  --accent: #0d6efd;
+}
+
+body{
+  color: #1f2937;
+}
+
+.hero .profile-avatar{
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(13,110,253,.95), rgba(0,0,0,.65));
+  box-shadow: 0 10px 25px rgba(13,110,253,.25);
+}
